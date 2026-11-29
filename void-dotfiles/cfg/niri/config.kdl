@@ -560,14 +560,12 @@ window-rule {
 
 // Utilities: ====================================================================================
 window-rule {
-    match app-id=r#"org.gnome.Nautilus"#
     match app-id=r#"nm-connection-editor"#
     match app-id=r#"blueman-manager"#
     match app-id=r#"pavucontrol"#
     match app-id=r#"nm-applet"#
     match app-id=r#"bluetui"#
     match app-id=r#"impala"#
-    match app-id=r#"nnn"#
     default-column-width { proportion 0.5; }
     default-window-height { proportion 0.5; }
     default-floating-position x=1 y=1 relative-to="bottom-left"
@@ -669,7 +667,7 @@ binds {
     MOD+SHIFT+N                         { spawn "nautilus"; }
     MOD+E                               { spawn "thunderbird"; }
     MOD+W                               { spawn "firefox"; }
-    MOD+N                               { spawn "foot" "--app-id='nnn'" "nnn"; }
+    MOD+N                               { spawn "foot" "--app-id='nnn'" "bash" "-c" "nnn"; }
     MOD+I                               { spawn "foot" "--app-id='impala'" "impala"; }
     MOD+B                               { spawn "foot" "--app-id='bluetui'" "bluetui"; }
 	  MOD+D				                        { spawn "sh" "-c" "fuzzel --prompt='Apps Menu: ' --placeholder=\"  $(date '+%a %d-%m  󰥔 %R')\""; }
