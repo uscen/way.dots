@@ -108,7 +108,7 @@ eval "$(zoxide init bash)"
 # =============================================================================== #
 export NNN_OPTS='aedH'
 export NNN_TRASH="trash-put"
-export NNN_PLUG='f:fixname;n:bulknew;z:autojump'
+export NNN_PLUG='a:autojump;b:bulknew;f:fixname'
 export NNN_COLORS='2431567'
 export NNN_FCOLORS='c1e297020005060203d6ab01'
 export NNN_BMS="h:$HOME;p:$HOME/Projects;v:$HOME/Videos;d:$HOME/Downloads;w:$HOME/.local/way.dots;i:$HOME/.local/share/wall.dots"
