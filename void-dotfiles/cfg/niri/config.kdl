@@ -585,10 +585,14 @@ window-rule {
 
 // Media: ========================================================================================
 window-rule {
-    match app-id="^mpv$"
     match app-id="^imv$"
     tiled-state false
     open-floating true
+}
+window-rule {
+    match app-id="^mpv$"
+    tiled-state true
+    open-maximized-to-edges true
 }
 
 // Editing: =====================================================================================
