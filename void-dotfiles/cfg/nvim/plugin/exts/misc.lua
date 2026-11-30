@@ -262,8 +262,8 @@ Config.later(function()
   } }
   local function create_floating_window(opts)
     opts = opts or {}
-    local width = opts.width or math.floor(vim.o.columns * 0.9)
-    local height = opts.height or math.floor(vim.o.lines * 0.9)
+    local width = opts.width or math.floor(vim.o.columns * 1)
+    local height = opts.height or math.floor(vim.o.lines * 1)
     -- Calculate the position to center the window:
     local col = math.floor((vim.o.columns - width) / 2)
     local row = math.floor((vim.o.lines - height) / 2)
@@ -296,7 +296,6 @@ Config.later(function()
       end
       -- unlist the terminal from buffer list:
       vim.api.nvim_set_option_value('buflisted', false, { buf = state.floating.buf })
-      vim.cmd('startinsert')
     else
       vim.api.nvim_win_hide(state.floating.win)
     end
