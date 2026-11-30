@@ -15,7 +15,7 @@
     "margin-left": 0,
     "margin-right": 0,
     "spacing": 20,
-    "width": 34,
+    "width": 32,
     "modules-left": ["custom/void", "niri/workspaces", "group/extras-down"],
     "modules-center": ["idle_inhibitor"],
     "modules-right": [
