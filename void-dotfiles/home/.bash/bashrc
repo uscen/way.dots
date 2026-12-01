@@ -111,7 +111,7 @@ export NNN_TRASH="trash-put"
 export NNN_COLORS='2431567'
 export NNN_FCOLORS='c1e297020005060203d6ab01'
 export NNN_PLUG='a:autojump;b:bulknew;f:fixname;d:diffs;i:imgview;s:suedit'
-export NNN_BMS="h:$HOME;p:$HOME/Projects;v:$HOME/Videos;d:$HOME/Downloads;w:$HOME/.local/way.dots;i:$HOME/.local/share/wall.dots;m:/run/media/lli"
+export NNN_BMS="h:$HOME;p:$HOME/Projects;v:$HOME/Videos;d:$HOME/Downloads;c:$HOME/.config;w:$HOME/.local/way.dots;i:$HOME/.local/share/wall.dots;m:/run/media/lli"
 export NNN_ARCHIVE="\\.(7z|a|ace|alz|arc|arj|bz|bz2|cab|cpio|deb|gz|jar|lha|lz|lzh|lzma|lzo|rar|rpm|rz|t7z|tar|tbz|tbz2|tgz|tlz|txz|tZ|tzo|war|xpi|xz|Z|zip|zst)$"
 
 # =============================================================================== #
