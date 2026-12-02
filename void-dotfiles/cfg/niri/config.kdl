@@ -635,16 +635,20 @@ window-rule {
 // Layer:                                                                         #
 // ============================================================================== #
 layer-rule {
-    match namespace="^notifications$"
-    block-out-from "screencast"
+    match namespace="^(wpaperd)(.*)"
+    place-within-backdrop true
+}
+layer-rule {
+    match namespace="^awww-daemon$"
+    place-within-backdrop true
 }
 layer-rule {
     match namespace="^wallpaper$"
     place-within-backdrop true
 }
 layer-rule {
-    match namespace="^[as]www-daemon$"
-    place-within-backdrop true
+    match namespace="^notifications$"
+    block-out-from "screencast"
 }
 
 // ============================================================================== #
