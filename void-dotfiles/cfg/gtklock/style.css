@@ -20,7 +20,7 @@
 window {
   background-image:
     linear-gradient(rgba(23, 37, 38, 0.8), rgba(23, 37, 38, 0.9)),
-    url("/home/lli/.local/share/wall.dots/wallpapers/GREEN.png");
+    url("/home/lli/.local/share/wall.dots/wallpapers/STYLELEAVES.png");
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
@@ -31,10 +31,10 @@ window {
 /* ============================================================================= */
 #clock-label {
   min-width: 320px;
-  background-color: alpha(@base, 0.2);
+  background-color: alpha(@base, 0.6);
   color: @green;
   font-weight: 900;
-  font-size: 200px;
+  font-size: 100px;
   padding: 10px 30px;
   border: 1px solid @base;
   border-radius: 2px;
@@ -44,9 +44,10 @@ window {
 /* Input:                                                                        */
 /* ============================================================================= */
 #input-field {
-  min-width: 1230px;
-  padding: 10px 15px;
-  caret-color: @base;
+  background-color: alpha(@base, 0.6);
+  min-width: 624px;
+  padding: 15px 20px;
+  caret-color: @green;
   color: @green;
   border: 1px solid @base;
   border-radius: 2px;
@@ -63,7 +64,7 @@ window {
   margin-bottom: 20px;
 }
 #unlock-button {
-  background-color: alpha(@base, 0.3);
+  background-color: alpha(@base, 0.6);
   color: @green;
   border: 1px solid @base;
   border-radius: 2px;
