@@ -98,8 +98,8 @@
       "rotate": 270,
       "tooltip": false,
       "justify": "center",
-      "on-click": "~/.config/fuzzel/modules/powermenu",
-      "on-click-right": "~/.config/fuzzel/modules/powermenu",
+      "on-click": "~/.config/fuzzel/modules/power",
+      "on-click-right": "~/.config/fuzzel/modules/wall",
     },
 
     // ============================================================================== #
