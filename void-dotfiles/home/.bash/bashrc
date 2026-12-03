@@ -107,7 +107,6 @@ eval "$(zoxide init bash)"
 # Nnn:                                                                            #
 # =============================================================================== #
 export NNN_OPTS='aedH'
-export NNN_TRASH="trash-put"
 export NNN_COLORS='2431567'
 export NNN_FCOLORS='c1e297020005060203d6ab01'
 export NNN_PLUG='a:autojump;b:bulknew;f:fixname;d:diffs;i:imgview;s:suedit'
@@ -225,6 +224,5 @@ alias pclean="doas rm -rf /var/cache/xbps/*"
 alias yt-concats="yt-dlp --ignore-config --config-locations ~/.config/yt-dlp/playlist"
 alias yt-music="yt-dlp --ignore-config --config-locations ~/.config/yt-dlp/music"
 alias dev="browser-sync start --no-notify --no-open --server --watch"
-alias rm="trash-put"
 alias man="tldr"
 alias cat="bat"
