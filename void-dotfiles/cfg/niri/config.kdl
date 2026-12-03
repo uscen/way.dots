@@ -817,11 +817,6 @@ binds {
     CONTROL+PRINT                       { screenshot-window write-to-disk=true; }
     MOD+P                               { spawn-sh "niri msg pick-color| grep 'Hex:'| cut -d' ' -f2| wl-copy"; }
 
-    // Wallpapers Controls: ======================================================================
-    Mod+X                               { spawn-sh "wpaperctl next"; }
-    Mod+Z                               { spawn-sh "wpaperctl previous"; }
-    Mod+C                               { spawn-sh "wpaperctl toggle-pause"; }
-
     // System Controls: ==========================================================================
     Mod+SHIFT+Escape                    allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
     MOD+ESCAPE                          { show-hotkey-overlay; }
