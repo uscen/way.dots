@@ -6,5 +6,8 @@ path = "~/.local/share/wall.dots/wallpapers"
 duration = "1h"
 sorting = "ascending"
 
+# =============================================================================== #
+# Transitions:                                                                    #
+# =============================================================================== #
 [default.transition.directional-wipe]
 direction = [1.0, 0.0]
