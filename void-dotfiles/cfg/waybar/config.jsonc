@@ -131,11 +131,7 @@
     // Tray:                                                                          #
     // ============================================================================== #
     "idle_inhibitor": {
-      "format": "{icon}",
-      "format-icons": {
-        "activated": "󰝤",
-        "deactivated": "󰝤",
-      },
+      "format": " ",
       "signal": 8,
       "timeout": 240,
       "start-activated": true,
