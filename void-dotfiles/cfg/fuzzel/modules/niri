@@ -94,7 +94,7 @@ if [ -z "$window_list" ]; then
 fi
 
 # Show fuzzel menu and get selection: ============================================================
-selected=$(echo "$window_list" | fuzzel --prompt "Windows Menu: " --dmenu )
+selected=$(echo "$window_list" | fuzzel --prompt "Windows Menu: " --dmenu --minimal-lines)
 
 # Exit if no selection made: =====================================================================
 if [ -z "$selected" ]; then

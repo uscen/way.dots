@@ -661,13 +661,14 @@ binds {
     SUPER+N                             { spawn "~/.config/niri/scripts/scpad.sh" "-Rc" "foot --app-id special-files -e bash -c nnn" "special-files"; }
 
     // Fuzzel scripts: ===========================================================================
-    MOD+SHIFT+P                         { spawn "~/.config/fuzzel/modules/powermenu"; }
+    MOD+SHIFT+P                         { spawn "~/.config/fuzzel/modules/power"; }
     MOD+SHIFT+U                         { spawn "~/.config/fuzzel/modules/umount"; }
     MOD+SHIFT+M                         { spawn "~/.config/fuzzel/modules/media"; }
-    MOD+SHIFT+W                         { spawn "~/.config/fuzzel/modules/niri"; }
-    MOD+SHIFT+C                         { spawn "~/.config/fuzzel/modules/cliphist"; }
+    MOD+SHIFT+A                         { spawn "~/.config/fuzzel/modules/niri"; }
+    MOD+SHIFT+C                         { spawn "~/.config/fuzzel/modules/clip"; }
     MOD+SHIFT+B                         { spawn "~/.config/fuzzel/modules/calc"; }
     MOD+SHIFT+E                         { spawn "~/.config/fuzzel/modules/emoji"; }
+    MOD+SHIFT+W                         { spawn "~/.config/fuzzel/modules/wall"; }
 
     // Application shortcuts: ====================================================================
     MOD+RETURN                          { spawn "alacritty"; }
@@ -815,7 +816,11 @@ binds {
     MOD+PRINT                           { screenshot-screen write-to-disk=true; }
     CONTROL+PRINT                       { screenshot-window write-to-disk=true; }
     MOD+P                               { spawn-sh "niri msg pick-color| grep 'Hex:'| cut -d' ' -f2| wl-copy"; }
-    Mod+X                               { spawn-sh "niri msg action set-dynamic-cast-window --id $(niri msg --json focused-window | jq .id)"; }
+
+    // Wallpapers Controls: ======================================================================
+    Mod+X                               { spawn-sh "wpaperctl next"; }
+    Mod+Z                               { spawn-sh "wpaperctl previous"; }
+    Mod+C                               { spawn-sh "wpaperctl toggle-pause"; }
 
     // System Controls: ==========================================================================
     Mod+SHIFT+Escape                    allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }

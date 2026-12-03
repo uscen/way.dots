@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================== #
-# PowerMenu:                                                                      #
+# Power:                                                                          #
 # =============================================================================== #
 # Define icons: ==================================================================================
 declare -A icons
@@ -23,7 +23,7 @@ ${icons[shutdown]} Shutdown
 ${icons[cancel]} Cancel"
 
 # Display menu: ==================================================================================
-SELECTION="$(echo -e "$MENU_ENTRIES" | fuzzel --dmenu -l 7 -p "Power Menu: ")"
+SELECTION="$(echo -e "$MENU_ENTRIES" | fuzzel --dmenu --minimal-lines -p "Power Menu: ")"
 
 case $SELECTION in
     *"Lock")
