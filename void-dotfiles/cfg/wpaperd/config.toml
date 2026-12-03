@@ -2,4 +2,9 @@
 # Wpaperd:                                                                        #
 # =============================================================================== #
 [default]
-path = "/home/lli/.local/share/wall.dots/wallpapers/STYLELEAVES.png"
+path = "~/.local/share/wall.dots/wallpapers"
+duration = "1h"
+sorting = "ascending"
+
+[default.transition.directional-wipe]
+direction = [1.0, 0.0]

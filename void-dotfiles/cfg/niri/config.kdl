@@ -635,7 +635,7 @@ window-rule {
 // Layer:                                                                         #
 // ============================================================================== #
 layer-rule {
-    match namespace="^(wpaperd)(.*)"
+    match namespace="^wpaperd.*"
     place-within-backdrop true
 }
 layer-rule {
