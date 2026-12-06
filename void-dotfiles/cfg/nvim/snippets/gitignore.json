@@ -136,7 +136,7 @@
       ".yarn/install-state.gz",
       ".pnp.*"
     ],
-    "description": "snip_nodejs.gitignore"
+    "description": "Insert nodejs .gitignore"
   },
   "snip_vite_react.gitignore": {
     "prefix": "react.ignore",
@@ -166,7 +166,7 @@
       "*.sln",
       "*.sw?"
     ],
-    "description": "snip_vite_react.gitignore"
+    "description": "Insert vite react .gitignore"
   },
   "snip_nextjs.gitignore": {
     "prefix": "nextjs.ignore",
@@ -207,7 +207,7 @@
       "*.tsbuildinfo",
       "next-env.d.ts"
     ],
-    "description": "snip_nextjs.gitignore"
+    "description": "Insert nextjs .gitignore"
   },
   "snip_nodejs.dockerignore": {
     "prefix": "nodejs.dockerignore",
@@ -242,7 +242,7 @@
       "README.md",
       ""
     ],
-    "description": "snip_nodejs.dockerignore"
+    "description": "Insert nodejs .dockerignore"
   },
   "snip_lua.gitignore": {
     "prefix": "lua.gitignore",
@@ -288,6 +288,6 @@
       "*.x86_64",
       "*.hex"
     ],
-    "description": "snip_lua.gitignore"
+    "description": "Insert lua .gitignore"
   }
 }

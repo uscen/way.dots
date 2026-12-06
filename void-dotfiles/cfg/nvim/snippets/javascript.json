@@ -1,11 +1,13 @@
 {
-  "export": {
-    "prefix": "exp",
-    "body": "export ${0}"
-  },
   "return": {
     "prefix": "ret",
-    "body": "return ${0}"
+    "body": "return ${0}",
+    "description": "Return statement"
+  },
+  "export": {
+    "prefix": "exp",
+    "body": "export ${0}",
+    "description": "Export statement"
   },
   "import": {
     "prefix": "imp",
@@ -29,203 +31,253 @@
   },
   "describe": {
     "prefix": "des",
-    "body": "describe('${1:description}', () => {\n\t${0}\n})"
+    "body": "describe('${1:description}', () => {\n\t${0}\n})",
+    "description": "Imports a specific portion of the module by assigning a local alias in ES6 syntax"
   },
   "await": {
     "prefix": "awa",
-    "body": "await ${0}"
+    "body": "await ${0}",
+    "description": "Insert await keyword"
   },
   "Promise": {
     "prefix": "pro",
-    "body": "Promise"
+    "body": "Promise",
+    "description": "Insert Promise"
   },
   "new Promise": {
     "prefix": "pnew",
-    "body": "new Promise((resolve, reject) => {\n\t${0}\n})"
+    "body": "new Promise((resolve, reject) => {\n\t${0}\n})",
+    "description": "Create a new Promise with resolve and reject"
   },
   "Promise.then": {
     "prefix": "pthen",
-    "body": "${1:promise}.then((${2:value}) => {\n\t${0}\n})"
+    "body": "${1:promise}.then((${2:value}) => {\n\t${0}\n})",
+    "description": "Attach a .then() fulfillment handler to a Promise"
   },
   "Promise.catch": {
     "prefix": "pcatch",
-    "body": "${1:promise}.catch(error => {\n\t${0}\n})"
+    "body": "${1:promise}.catch(error => {\n\t${0}\n})",
+    "description": "Attach a .catch() error handler to a Promise"
   },
   "Promise.all": {
     "prefix": "pall",
-    "body": "Promise.all(${1:value})"
+    "body": "Promise.all(${1:value})",
+    "description": "Wait for all promises in an iterable to resolve"
   },
   "Promise.resolve": {
     "prefix": "presolve",
-    "body": "Promise.resolve(${1:value})"
+    "body": "Promise.resolve(${1:value})",
+    "description": "Create a Promise that resolves with a given value"
   },
   "Promise.reject": {
     "prefix": "preject",
-    "body": "Promise.reject(${1:value})"
+    "body": "Promise.reject(${1:value})",
+    "description": "Create a Promise that rejects with a given reason"
   },
   "await Promise.all": {
     "prefix": "apall",
-    "body": "await Promise.all(${1:value})"
+    "body": "await Promise.all(${1:value})",
+    "description": "Await Promise.all for an iterable of promises"
   },
   "await Promise.all with destructuring": {
     "prefix": "apall",
-    "body": "const [${0}] = await Promise.all(${1:value})"
+    "body": "const [${0}] = await Promise.all(${1:value})",
+    "description": "Await Promise.all and destructure resolved results"
   },
   "await Promise.all map": {
     "prefix": "apmap",
-    "body": "await Promise.all(${1:array}.map(async (${2:value}) => {\n\t${0}\n}))"
+    "body": "await Promise.all(${1:array}.map(async (${2:value}) => {\n\t${0}\n}))",
+    "description": "Map over an array with an async callback and await all promises"
   },
   "await sleep": {
     "prefix": "apst",
-    "body": "await new Promise((r) => setTimeout(r, ${0}))"
+    "body": "await new Promise((r) => setTimeout(r, ${0}))",
+    "description": "Pause execution for a specified delay in milliseconds"
   },
   "process.env": {
     "prefix": "prenv",
-    "body": "process.env"
+    "body": "process.env",
+    "description": "Insert Node.js process.env object"
   },
   "setImmediate": {
     "prefix": "sim",
-    "body": "setImmediate(() => {\n\t${0}\n})"
+    "body": "setImmediate(() => {\n\t${0}\n})",
+    "description": "Schedule a callback to run on the next check phase in Node.js"
   },
   "event handler": {
     "prefix": "on",
-    "body": "${1:emitter}.on('${2:event}', (${3:arguments}) => {\n\t${0}\n})"
+    "body": "${1:emitter}.on('${2:event}', (${3:arguments}) => {\n\t${0}\n})",
+    "description": "Attach an event listener callback to an emitter"
   },
   "addEventListener": {
     "prefix": "ae",
-    "body": "${1:document}.addEventListener('${2:event}', ${3:ev} => {\n\t${0}\n})"
+    "body": "${1:document}.addEventListener('${2:event}', ${3:ev} => {\n\t${0}\n})",
+    "description": "Attach a DOM event listener with an arrow callback"
   },
   "removeEventListener": {
     "prefix": "re",
-    "body": "${1:document}.removeEventListener('${2:event}', ${3:listener})"
+    "body": "${1:document}.removeEventListener('${2:event}', ${3:listener})",
+    "description": "Remove a DOM event listener"
   },
   "getElementById": {
     "prefix": "gid",
-    "body": "document.getElementById('${0:id}')"
+    "body": "document.getElementById('${0:id}')",
+    "description": "Select a DOM element by ID"
   },
   "getElementsByClassName": {
     "prefix": "gcn",
-    "body": "document.getElementsByClassName('${0:class}')"
+    "body": "document.getElementsByClassName('${0:class}')",
+    "description": "Select DOM elements by class name"
   },
   "getElementsByTagName": {
     "prefix": "gtn",
-    "body": "document.getElementsByTagName('${0:tag}')"
+    "body": "document.getElementsByTagName('${0:tag}')",
+    "description": "Select DOM elements by tag name"
   },
   "querySelector": {
     "prefix": "gqs",
-    "body": "document.querySelector('${0:selector}')"
+    "body": "document.querySelector('${0:selector}')",
+    "description": "Select the first DOM element matching a CSS selector"
   },
   "querySelectorAll": {
     "prefix": "gqa",
-    "body": "document.querySelectorAll('${0:selector}')"
+    "body": "document.querySelectorAll('${0:selector}')",
+    "description": "Select all DOM elements matching a CSS selector"
   },
   "createElement": {
     "prefix": "cel",
-    "body": "document.createElement(${0:element})"
+    "body": "document.createElement(${0:element})",
+    "description": "Create a new DOM element"
   },
   "forEach loop": {
     "prefix": "foreach",
-    "body": "${1:iterable}.forEach((${2:item}) => {\n\t${0}\n})"
+    "body": "${1:iterable}.forEach((${2:item}) => {\n\t${0}\n})",
+    "description": "Iterate over elements with a forEach callback"
   },
   "map": {
     "prefix": "map",
-    "body": "${1:iterable}.map((${2:item}) => {\n\t${0}\n})"
+    "body": "${1:iterable}.map((${2:item}) => {\n\t${0}\n})",
+    "description": "Transform elements into a new array using a callback"
   },
   "reduce": {
     "prefix": "reduce",
-    "body": "${1:iterable}.reduce((${2:previous}, ${3:current}) => {\n\t${0}\n}${4:, initial})"
+    "body": "${1:iterable}.reduce((${2:previous}, ${3:current}) => {\n\t${0}\n}${4:, initial})",
+    "description": "Accumulate elements into a single value using a reducer callback"
   },
   "filter": {
     "prefix": "filter",
-    "body": "${1:iterable}.filter((${2:item}) => {\n\t${0}\n})"
+    "body": "${1:iterable}.filter((${2:item}) => {\n\t${0}\n})",
+    "description": "Filter elements into a new array using a predicate callback"
   },
   "find": {
     "prefix": "find",
-    "body": "${1:iterable}.find((${2:item}) => {\n\t${0}\n})"
+    "body": "${1:iterable}.find((${2:item}) => {\n\t${0}\n})",
+    "description": "Return the first element matching a predicate callback"
   },
   "every": {
     "prefix": "every",
-    "body": "${1:iterable}.every((${2:item}) => {\n\t${0}\n})"
+    "body": "${1:iterable}.every((${2:item}) => {\n\t${0}\n})",
+    "description": "Test whether all elements pass a predicate callback"
   },
   "some": {
     "prefix": "some",
-    "body": "${1:iterable}.some((${2:item}) => {\n\t${0}\n})"
+    "body": "${1:iterable}.some((${2:item}) => {\n\t${0}\n})",
+    "description": "Test whether at least one element passes a predicate callback"
   },
   "named generator": {
     "prefix": "gfn",
-    "body": "function* ${1:name}(${2:arguments}) {\n\t${0}\n}"
+    "body": "function* ${1:name}(${2:arguments}) {\n\t${0}\n}",
+    "description": "Define a named generator function"
   },
   "generator function": {
     "prefix": "gf",
-    "body": "function* (${1:arguments}) {\n\t${0}\n}"
+    "body": "function* (${1:arguments}) {\n\t${0}\n}",
+    "description": "Define an anonymous generator function"
   },
   "yield": {
     "prefix": "yie",
-    "body": "yield ${0}"
+    "body": "yield ${0}",
+    "description": "Yield a value from a generator function"
   },
   "use strict": {
     "prefix": "uss",
-    "body": "'use strict'"
+    "body": "'use strict'",
+    "description": "Enable strict mode"
   },
   "JSON.stringify()": {
     "prefix": "js",
-    "body": "JSON.stringify($0)"
+    "body": "JSON.stringify($0)",
+    "description": "Convert a JavaScript value to a JSON string"
   },
   "JSON.parse()": {
     "prefix": "jp",
-    "body": "JSON.parse($0)"
+    "body": "JSON.parse($0)",
+    "description": "Parse a JSON string into a JavaScript value"
   },
   "getter": {
     "prefix": "get",
-    "body": "get ${1:property} () {\n\t${0}\n}"
+    "body": "get ${1:property} () {\n\t${0}\n}",
+    "description": "Define a getter method for a property"
   },
   "setter": {
     "prefix": "set",
-    "body": "set ${1:property} (${2:value}) {\n\t${0}\n}"
+    "body": "set ${1:property} (${2:value}) {\n\t${0}\n}",
+    "description": "Define a setter method for a property"
   },
   "getter + setter": {
     "prefix": "gs",
-    "body": "get ${1:property} () {\n\t${0}\n}\nset ${1:property} (${2:value}) {\n\t\n}"
+    "body": "get ${1:property} () {\n\t${0}\n}\nset ${1:property} (${2:value}) {\n\t\n}",
+    "description": "Define paired getter and setter methods for a property"
   },
   "prototype method": {
     "prefix": "proto",
-    "body": "${1:Class}.prototype.${2:method} = function (${3:arguments}) {\n\t${0}\n}"
+    "body": "${1:Class}.prototype.${2:method} = function (${3:arguments}) {\n\t${0}\n}",
+    "description": "Add a method to a constructor's prototype"
   },
   "Object.assign": {
     "prefix": "oa",
-    "body": "Object.assign(${1:dest}, ${2:source})"
+    "body": "Object.assign(${1:dest}, ${2:source})",
+    "description": "Copy enumerable own properties from source into target object"
   },
   "Object.create": {
     "prefix": "oc",
-    "body": "Object.create(${1:obj})"
+    "body": "Object.create(${1:obj})",
+    "description": "Create a new object using an existing object as its prototype"
   },
   "Object.getOwnPropertyDescriptor": {
     "prefix": "og",
-    "body": "Object.getOwnPropertyDescriptor(${1:obj}, '${2:prop}')"
+    "body": "Object.getOwnPropertyDescriptor(${1:obj}, '${2:prop}')",
+    "description": "Get property descriptor for an object's own property"
   },
   "ternary": {
     "prefix": "te",
-    "body": "${1:cond} ? ${2:true} : ${3:false}"
+    "body": "${1:cond} ? ${2:true} : ${3:false}",
+    "description": "Insert a ternary conditional expression"
   },
   "ternary assignment": {
     "prefix": "ta",
-    "body": "const ${0} = ${1:cond} ? ${2:true} : ${3:false}"
+    "body": "const ${0} = ${1:cond} ? ${2:true} : ${3:false}",
+    "description": "Assign a constant using a ternary conditional expression"
   },
   "Object.defineProperty": {
     "prefix": "od",
-    "body": "Object.defineProperty(${1:dest}, '${2:prop}', {\n\t${0}\n})"
+    "body": "Object.defineProperty(${1:dest}, '${2:prop}', {\n\t${0}\n})",
+    "description": "Define or modify a property descriptor on an object"
   },
   "Object.keys": {
     "prefix": "ok",
-    "body": "Object.keys(${1:obj})"
+    "body": "Object.keys(${1:obj})",
+    "description": "Return an array of an object's own enumerable property names"
   },
   "Object.values": {
     "prefix": "ov",
-    "body": "Object.values(${1:obj})"
+    "body": "Object.values(${1:obj})",
+    "description": "Return an array of an object's own enumerable property values"
   },
   "Object.entries": {
     "prefix": "oe",
-    "body": "Object.entries(${1:obj})"
+    "body": "Object.entries(${1:obj})",
+    "description": "Return an array of an object's own enumerable [key, value] pairs"
   },
   "For Loop": {
     "prefix": "for",

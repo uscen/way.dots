@@ -41,23 +41,28 @@
   },
   "fix": {
     "prefix": "fixme",
-    "body": ["$LINE_COMMENT FIXME: $0"]
+    "body": ["$LINE_COMMENT FIXME: $0"],
+    "description": "Insert a language-aware FIXME line comment"
   },
   "hack": {
     "prefix": "hack",
-    "body": ["$LINE_COMMENT HACK: $0"]
+    "body": ["$LINE_COMMENT HACK: $0"],
+    "description": "Insert a language-aware HACK line comment"
   },
   "todo": {
     "prefix": "todo",
-    "body": ["$LINE_COMMENT TODO: $0"]
+    "body": ["$LINE_COMMENT TODO: $0"],
+    "description": "Insert a language-aware TODO line comment"
   },
   "note": {
     "prefix": "note",
-    "body": ["$LINE_COMMENT NOTE: $0"]
+    "body": ["$LINE_COMMENT NOTE: $0"],
+    "description": "Insert a language-aware NOTE line comment"
   },
   "bc": {
     "prefix": "block",
-    "body": ["$BLOCK_COMMENT_START $0 $BLOCK_COMMENT_END"]
+    "body": ["$BLOCK_COMMENT_START $0 $BLOCK_COMMENT_END"],
+    "description": "Insert a language-aware block comment"
   },
   "Picsum Placeholder Image": {
     "prefix": "picsum",

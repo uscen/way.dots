@@ -1,74 +1,92 @@
 {
   "conventional commit": {
     "prefix": "cc",
-    "body": ["${1:type}(${2:scope}): ${3:title}", "", "$0"]
+    "body": ["${1:type}(${2:scope}): ${3:title}", "", "$0"],
+    "description": "Insert a Conventional Commit header and body"
   },
   "fix conventional commit": {
     "prefix": "fix",
-    "body": ["fix(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["fix(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a fix commit for a bug or issue"
   },
   "feat conventional commit": {
     "prefix": "feat",
-    "body": ["feat(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["feat(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a feat commit for a new feature"
   },
   "remoove conventional commit": {
     "prefix": "remove",
-    "body": ["remove(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["remove(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a remove commit for deleted code or files"
   },
   "build conventional commit": {
     "prefix": "build",
-    "body": ["build(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["build(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a build commit for build system or dependency changes"
   },
   "chore conventional commit": {
     "prefix": "chore",
-    "body": ["chore(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["chore(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a chore commit for routine maintenance tasks"
   },
   "ci conventional commit": {
     "prefix": "ci",
-    "body": ["ci(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["ci(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a ci commit for CI configuration or scripts"
   },
   "docs conventional commit": {
     "prefix": "docs",
-    "body": ["docs(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["docs(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a docs commit for documentation changes"
   },
   "style conventional commit": {
     "prefix": "style",
-    "body": ["style(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["style(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a style commit for formatting or whitespace changes"
   },
   "cleanup conventional commit": {
     "prefix": "cleanup",
-    "body": ["cleanup(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["cleanup(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a cleanup commit for code tidying"
   },
   "refactor conventional commit": {
     "prefix": "refactor",
-    "body": ["refactor(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["refactor(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a refactor commit for non-functional code restructuring"
   },
   "perf conventional commit": {
     "prefix": "perf",
-    "body": ["perf(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["perf(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a perf commit for performance improvements"
   },
   "test conventional commit": {
     "prefix": "test",
-    "body": ["test(${1:scope}): ${2:title}", "", "$0"]
+    "body": ["test(${1:scope}): ${2:title}", "", "$0"],
+    "description": "Insert a test commit for adding or updating tests"
   },
   "breaking change conventional commit footer": {
     "prefix": "break",
-    "body": ["BREAKING CHANGE: $0"]
+    "body": ["BREAKING CHANGE: $0"],
+    "description": "Insert a BREAKING CHANGE commit footer"
   },
   "co-authored by": {
     "prefix": "co",
-    "body": ["Co-authored-by: ${1:name} <${2:email}>", "$0"]
+    "body": ["Co-authored-by: ${1:name} <${2:email}>", "$0"],
+    "description": "Insert a Co-authored-by commit trailer"
   },
   "Initiative": {
     "prefix": "in",
-    "body": "Initiative: "
+    "body": "Initiative: ",
+    "description": "Insert an Initiative trailer prefix"
   },
   "signed off by": {
     "prefix": "si",
-    "body": ["Signed-off-by: ${1:name} <${2:email}>", "$0"]
+    "body": ["Signed-off-by: ${1:name} <${2:email}>", "$0"],
+    "description": "Insert a Signed-off-by commit trailer"
   },
   "on behalf of": {
     "prefix": "on",
-    "body": ["On-behalf-of: ${1:org} <${2:email}>", "$0"]
+    "body": ["On-behalf-of: ${1:org} <${2:email}>", "$0"],
+    "description": "Insert an On-behalf-of commit trailer"
   }
 }

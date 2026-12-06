@@ -2,12 +2,12 @@
   "!": {
     "prefix": "!",
     "body": [
+      "@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');",
+      "",
       "* {",
       "\tpadding: 0;",
       "\tmargin: 0;",
       "\tbox-sizing: border-box;",
-      "\tfont-family: Roboto, system-ui, 'Segoe UI', Helvetica, Arial,",
-      "\tsans-serif, 'Apple Color Emoji', 'Segoe UI', 'Emoji', 'Segoe UI Symbol';",
       "}",
       "",
       "html {",
@@ -15,8 +15,7 @@
       "}",
       "",
       "body {",
-      "\theight: auto;",
-      "\tmax-width: 1200px;",
+      "\tfont-family: Inter, sans-serif;",
       "}",
       "",
       "ul {",
@@ -36,10 +35,54 @@
       "\tletter-spacing: 0.05em;",
       "\tline-height: calc(1ex / 0.32);",
       "}"
-    ]
+    ],
+    "description": "Insert a CSS reset and base typography setup with Inter font"
+  },
+  "Import": {
+    "prefix": "@import",
+    "body": ["@import url(${0})"],
+    "description": "Insert a CSS @import url() rule"
+  },
+  "Media Mobile": {
+    "prefix": "@media-mb",
+    "body": ["@media (max-width: 767px) {", "\t${1}", "}${0}"],
+    "description": "Insert a mobile media query for screens up to 767px wide"
+  },
+  "Media Small": {
+    "prefix": "@media-sm",
+    "body": ["@media (min-width: 768px) {", "\t${1}", "}${0}"],
+    "description": "Insert a small-screen media query starting at 768px"
+  },
+  "Media Medium": {
+    "prefix": "@media-md",
+    "body": ["@media (min-width: 992px) {", "\t${1}", "}${0}"],
+    "description": "Insert a medium-screen media query starting at 992px"
+  },
+  "Media Large": {
+    "prefix": "@media-lg",
+    "body": ["@media (min-width: 1200px) {", "\t${1}", "}${0}"],
+    "description": "Insert a large-screen media query starting at 1200px"
+  },
+  "Media Query": {
+    "prefix": "@media",
+    "body": [
+      "@media (min-width: 768px) {",
+      "\t${1}",
+      "}",
+      "",
+      "@media (min-width: 992px) {",
+      "\t${2}",
+      "}",
+      "",
+      "@media (min-width: 1200px) {",
+      "\t${3}",
+      "}",
+      ""
+    ],
+    "description": "Insert responsive min-width breakpoints for 768px, 992px, and 1200px"
   },
   "Container": {
-    "prefix": "container",
+    "prefix": ".container",
     "body": [
       ".container {",
       "\tpadding-left: 15px;",
@@ -65,48 +108,7 @@
       "\t\twidth: 1170px;",
       "\t}",
       "}"
-    ]
-  },
-  "Border": {
-    "prefix": "test",
-    "body": ["border: 1px solid black;"]
-  },
-  "Pop Up Menu": {
-    "prefix": "PopUp",
-    "body": [
-      ".pop-up-menu {position: absolute; opacity: 0; visibility: hidden; top: 170px; left: 720px; border-radius: 35px; box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.439); background: rgba(255, 255, 255, 0.8); padding: 15px; text-align: left; transition: 0.3s opacity, 0.3s visibility; z-index: 1; }",
-      ".pop-up-menu h3 { font-size: 1em; padding-bottom: 15px; border-bottom: 1px solid rgba(128, 128, 128, 0.6); margin-top: 10px; }",
-      ".pop-up-menu ul {text-align: left; padding-left: 20px; letter-spacing: 0.05em; font-size: 1em; list-style: none; }"
-    ]
-  },
-  "Hidden Box": {
-    "prefix": "hide",
-    "body": [
-      ".hidden-box {",
-      "\twidth: 0px;",
-      "\theight: 0px;",
-      "\toverflow: visible;",
-      "\tz-index: 1;",
-      "\ttransition: opacity 0.3s;",
-      "}"
-    ]
-  },
-  "Not Visible": {
-    "prefix": "not-visible",
-    "body": [
-      ".not-visible {",
-      "\ttransform: scale(0);",
-      "\theight: 0px;",
-      "\twidth: 0px;",
-      "\tmargin: 0;",
-      "\tpadding: 0;",
-      "\topacity: 0;",
-      "}",
-      "",
-      ".not-visible * {",
-      "\tmargin: 0;",
-      "\tpadding: 0;",
-      "}"
-    ]
+    ],
+    "description": "Insert a centered .container class with responsive fixed widths"
   }
 }

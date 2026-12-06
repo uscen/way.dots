@@ -1,4 +1,9 @@
 {
+  "Import React": {
+    "prefix": "imr",
+    "body": ["import React from 'react';"],
+    "description": "Imports React"
+  },
   "React Function Component": {
     "prefix": "rfc",
     "body": [
@@ -13,7 +18,7 @@
     "description": "Create a React function component with export default"
   },
   "React Functional Component": {
-    "prefix": ["rfcn", "rfce"],
+    "prefix": "arfc",
     "body": [
       "export const ${1:Component} = () => {",
       "  return (",
@@ -39,14 +44,6 @@
       "})"
     ],
     "description": "Creates a React Memo Function Component"
-  },
-  "useSelector": {
-    "prefix": "useSelector",
-    "body": ["const ${1:state} = useSelector(state => state.${1:state})"]
-  },
-  "useDispatch": {
-    "prefix": "useDispatch",
-    "body": ["const dispatch = useDispatch()"]
   },
   "jsx element": {
     "prefix": "j",
@@ -83,14 +80,19 @@
     "description": "Creates a React Custom Hook with ES7 module system"
   },
   "Create useState hook": {
-    "prefix": ["uss", "ust"],
+    "prefix": "uss",
     "body": [
       "const [${1:state}, set${2:State}] = useState(${3:defaultState});"
     ],
     "description": "Creates React useState hook"
   },
+  "useSelector": {
+    "prefix": "usS",
+    "body": ["const ${1:state} = useSelector(state => state.${1:state})"],
+    "description": "Creates React useSelector hook"
+  },
   "Create useEffect hook": {
-    "prefix": ["use", "uef"],
+    "prefix": "use",
     "body": ["useEffect(() => {", "\t$0", "}, []);"],
     "description": "Creates React useEffect hook"
   },
@@ -99,17 +101,17 @@
     "body": ["const ${1:value} = useContext(MyContext);"],
     "description": "Creates React useContext hook"
   },
-  "Create useReducer hook": {
-    "prefix": "usd",
-    "body": [
-      "const [${1:state}, dispatch] = useReducer(${2:reducer}, initialState);"
-    ],
-    "description": "Creates React useReducer hook"
-  },
   "Create useRef hook": {
     "prefix": "usr",
     "body": ["const ${1:refContainer} = useRef(${2:initialValue});"],
     "description": "Creates React useRef hook"
+  },
+  "Create useReducer hook": {
+    "prefix": "usR",
+    "body": [
+      "const [${1:state}, dispatch] = useReducer(${2:reducer}, initialState);"
+    ],
+    "description": "Creates React useReducer hook"
   },
   "Create useImperativeHandle hook": {
     "prefix": "usi",
@@ -121,9 +123,9 @@
     "body": ["useLayoutEffect(() => {", "\t", "}, []);"],
     "description": "Creates React useLayoutEffect hook"
   },
-  "Import React": {
-    "prefix": "imr",
-    "body": ["import React from 'react';"],
-    "description": "Imports React"
+  "useDispatch": {
+    "prefix": "usd",
+    "body": ["const dispatch = useDispatch()"],
+    "description": "Creates React useDispatch hook"
   }
 }

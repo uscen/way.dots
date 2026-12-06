@@ -13,15 +13,12 @@
       "\t</head>",
       "",
       "\t<body>",
-      "\t\t<footer>",
-      "\t\t\t<small",
-      "\t\t\t\t>© Copyright,<a href='https://github.com/uscen'>Farah Uscen</a></small",
-      "\t\t\t>",
-      "\t\t</footer>",
+      "\t\t${0}",
       "",
       "\t\t<script src='js/main.js'></script>",
       "\t</body>",
       "</html>"
-    ]
+    ],
+    "description": "Insert an HTML5 boilerplate with stylesheet and script links"
   }
 }

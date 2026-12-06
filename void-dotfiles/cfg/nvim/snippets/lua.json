@@ -31,7 +31,8 @@
   },
   "foreach": {
     "prefix": "foreach",
-    "body": ["for i, ${1:x} in pairs(${2:table}) do", "\t$0", "end"]
+    "body": ["for i, ${1:x} in pairs(${2:table}) do", "\t$0", "end"],
+    "description": "Iterate over a Lua table using pairs()"
   },
   "function": {
     "prefix": "fn",
@@ -46,26 +47,22 @@
       "    $0",
       "  end,",
       "})"
-    ]
-  },
-  "invscode": {
-    "prefix": "invscode",
-    "body": "if vim.g.vscode then return end"
-  },
-  "inneovide": {
-    "prefix": "ineovide",
-    "body": "if vim.g.neovide then return end"
+    ],
+    "description": "Create a Neovim autocommand with a callback function"
   },
   "keymap": {
     "prefix": "keymap",
-    "body": "vim.keymap.set(${1:mode}, ${2:lhs}, ${3:rhs}, $0)"
+    "body": "vim.keymap.set(${1:mode}, ${2:lhs}, ${3:rhs}, $0)",
+    "description": "Define a keymapping with vim.keymap.set"
   },
   "Inspect": {
     "prefix": "inspect",
-    "body": "print(vim.inspect($1))"
+    "body": "print(vim.inspect($1))",
+    "description": "Print a formatted string representation of a Lua value"
   },
   "Print": {
     "prefix": "print",
-    "body": "vim.print($0)"
+    "body": "vim.print($0)",
+    "description": "Pretty-print a value using vim.print"
   }
 }

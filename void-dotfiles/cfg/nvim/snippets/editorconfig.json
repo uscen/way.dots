@@ -1,6 +1,6 @@
 {
   "root": {
-    "prefix": "[*]",
+    "prefix": "*",
     "body": [
       "[*]",
       "charset = utf-8",
@@ -11,10 +11,12 @@
       "root = true",
       "tab_width = 4",
       "trim_trailing_whitespace = true"
-    ]
+    ],
+    "description": "Insert root EditorConfig rules with UTF-8, LF, tabs, and whitespace cleanup"
   },
   "indent: 2 spaces": {
-    "prefix": "[*.",
-    "body": ["[*.${1:}]", "indent_size = 2", "indent_style = space"]
+    "prefix": "*.",
+    "body": ["[*.${1:}]", "indent_size = 2", "indent_style = space"],
+    "description": "Insert a file-extension rule using 2-space indentation"
   }
 }
