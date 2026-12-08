@@ -28,6 +28,32 @@ window {
 }
 
 /* ============================================================================= */
+/* Animations:                                                                   */
+/* ============================================================================= */
+@keyframes lock-in {
+  from {
+    margin-top: -1000px;
+    margin-bottom: 1000px;
+  }
+  to {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+window:not(.hidden) #window-box {
+  animation: lock-in 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+window.hidden #window-box {
+  margin-top: -1000px;
+  margin-bottom: 1000px;
+}
+window.leaving #window-box {
+  margin-top: -2400px;
+  margin-bottom: 2600px;
+  transition: margin 420ms cubic-bezier(0.5, 0, 0.75, 0);
+}
+
+/* ============================================================================= */
 /* Clock:                                                                        */
 /* ============================================================================= */
 #clock-label {
