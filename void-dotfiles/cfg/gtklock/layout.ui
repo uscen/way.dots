@@ -119,7 +119,7 @@
 								<child>
 									<object class="GtkButton" id="unlock-button">
 										<property name="name">unlock-button</property>
-										<property name="label" translatable="yes">UNLOCK</property>
+										<property name="label" translatable="yes">Unlock</property>
 										<style>
 											<class name="suggested-action"/>
 										</style>
