@@ -18,7 +18,7 @@ Config.later(function()
       delete_char_right  = '<Del>',
       delete_left        = '<C-u>',
       delete_word        = '<C-w>',
-      mark               = '<C-m>',
+      mark               = '<C-e>',
       mark_all           = '<C-a>',
       move_down          = '<C-j>',
       move_start         = '<C-s>',
