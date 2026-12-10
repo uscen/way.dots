@@ -18,7 +18,7 @@ Config.later(function()
       delete_char_right  = '<Del>',
       delete_left        = '<C-u>',
       delete_word        = '<C-w>',
-      mark               = '<C-x>',
+      mark               = '<C-m>',
       mark_all           = '<C-a>',
       move_down          = '<C-j>',
       move_start         = '<C-s>',
@@ -168,7 +168,7 @@ Config.later(function()
       end, MiniPick.get_picker_items())
       MiniPick.set_picker_items(filter)
     end
-    local buffer_mappings = { wipeout = { char = '<C-d>', func = wipeout_cur } }
+    local buffer_mappings = { wipeout = { char = '<C-x>', func = wipeout_cur } }
     MiniPick.builtin.buffers(local_opts, { mappings = buffer_mappings })
   end
 end)
