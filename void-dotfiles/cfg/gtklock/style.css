@@ -100,7 +100,7 @@ window.leaving #window-box {
   color: @blue;
   border-radius: 2px;
   font-weight: 900;
-  padding: 10px 20px;
+  padding: 10px 30px;
 }
 #date-label {
   font-size: 0;
