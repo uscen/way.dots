@@ -35,10 +35,10 @@ Config.later(function()
         wmsg = 'msg',
         typed_cmd = 'cmd',
       },
-      cmd = { height = 0.5 },
-      dialog = { height = 0.5 },
-      msg = { height = 0.3, timeout = 5000 },
-      pager = { height = 0.5 },
+      cmd = { maxheight = 0.5 },
+      dialog = { maxheight = 0.5 },
+      msg = { maxheight = 0.3 },
+      pager = { maxheight = 0.5 },
     },
   })
 
