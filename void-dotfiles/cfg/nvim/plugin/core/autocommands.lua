@@ -14,7 +14,9 @@ Config.now(function()
     group = vim.api.nvim_create_augroup('diable_new_line_comments', { clear = true }),
     pattern = '*',
     callback = function()
-      vim.opt_local.formatoptions:remove({ 'c', 'r', 'o' })
+      vim.opt_local.formatoptions:remove('c')
+      vim.opt_local.formatoptions:remove('r')
+      vim.opt_local.formatoptions:remove('o')
     end,
   })
 
@@ -22,7 +24,7 @@ Config.now(function()
   Config.new_autocmd('TextYankPost', {
     group = vim.api.nvim_create_augroup('highlight_yank', {}),
     callback = function()
-      (vim.hl or vim.highlight).on_yank()
+      vim.hl.hl_op()
     end,
   })
 

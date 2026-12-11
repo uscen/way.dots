@@ -25,8 +25,8 @@ packages=(
     "@olrtg/emmet-language-server"
     "@tailwindcss/language-server"
     "vscode-langservers-extracted"
-    "prettier"
     "browser-sync"
+    "prettier"
 )
 for package in "${packages[@]}"; do
     echo "Installing $package..."
