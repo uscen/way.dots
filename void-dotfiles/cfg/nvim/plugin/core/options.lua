@@ -147,6 +147,7 @@ Config.now(function()
   vim.o.preserveindent           = true
   vim.o.startofline              = true
   vim.o.wrapscan                 = true
+  vim.o.magic                    = true
   vim.o.exrc                     = true
   vim.o.secure                   = true
   vim.o.autoread                 = true
@@ -158,7 +159,6 @@ Config.now(function()
   vim.o.mousemoveevent           = false
   vim.o.tildeop                  = false
   vim.o.showmatch                = false
-  vim.o.magic                    = false
   vim.o.wrap                     = false
   vim.o.joinspaces               = false
   vim.o.rightleft                = false
