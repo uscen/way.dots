@@ -80,7 +80,8 @@ git:
     - colorArg: always
       # useConfig: false
       command: "delta --paging=never 2>/dev/null || cat"
-  skipHookPrefix: WIP
+  skipHookPrefixes:
+    - WIP
   autoFetch: true
   autoRefresh: true
   branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --"
