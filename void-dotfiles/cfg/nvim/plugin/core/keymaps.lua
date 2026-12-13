@@ -192,19 +192,14 @@ Config.later(function()
   -- Noneleader:                                                                    #
   -- ============================================================================== #
   -- General: ====================================================================================
-  map('n', '<C-H>', '<C-w>h', 'Go to left window')
-  map('n', '<C-J>', '<C-w>j', 'Go to lower window')
-  map('n', '<C-K>', '<C-w>k', 'Go to upper window')
-  map('n', '<C-L>', '<C-w>l', 'Go to right window')
-  map('n', '<C-n>', '*N', 'Highlight word under cursor')
   map('x', '<Tab>', '>gv', 'Indent selection')
   map('x', '<S-Tab>', '<gv', 'Unindent selection')
   map('n', '<Tab>', C 'bnext', 'Next buffer')
   map('n', '<S-Tab>', C 'bprevious', 'Previous buffer')
-  map('n', '<Esc>', C 'nohlsearch', 'Clear search highlights')
-  map('n', '<C-c>', C 'ChangeInTag', 'Change between tag')
-  map('in', '<C-s>', C 'silent update', 'Save buffer')
   map('in', '<C-Tab>', C 'InAndOut', 'Jump in and out')
+  map('in', '<C-s>', C 'silent update', 'Save buffer')
+  map('n', '<C-c>', C 'ChangeInTag', 'Change between tag')
+  map('n', '<Esc>', C 'nohlsearch', 'Clear search highlights')
   map('t', '<Esc><Esc>', '<C-\\><C-n>', 'Exit terminal mode')
 
   -- Bracketed: ==================================================================================
