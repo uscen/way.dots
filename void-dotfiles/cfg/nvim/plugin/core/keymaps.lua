@@ -194,7 +194,7 @@ Config.later(function()
   -- General: ====================================================================================
   map('in', '<C-s>', C 'silent update', 'Save buffer')
   map('n', '<C-c>', C 'ChangeInTag', 'Change between tag')
-  map('n', '<C-n>', C 'HiUnderCursor', 'Highlight word under cursor')
+  map('n', '<C-n>', C 'HlUnderCursor', 'Highlight word under cursor')
   map('n', '<Esc>', C 'nohlsearch', 'Clear search highlights')
   map('n', '<Tab>', C 'bnext', 'Next buffer')
   map('n', '<S-Tab>', C 'bprevious', 'Previous buffer')

@@ -125,7 +125,7 @@ Config.later(function()
   end)
 
   -- Highlight word under cursor: ================================================================
-  Config.new_command('HiUnderCursor', function()
+  Config.new_command('HlUnderCursor', function()
     vim.cmd('normal! *N')
   end)
 
