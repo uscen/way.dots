@@ -192,15 +192,15 @@ Config.later(function()
   -- Noneleader:                                                                    #
   -- ============================================================================== #
   -- General: ====================================================================================
-  map('x', '<Tab>', '>gv', 'Indent selection')
-  map('x', '<S-Tab>', '<gv', 'Unindent selection')
+  map('in', '<C-s>', C 'silent update', 'Save buffer')
+  map('n', '<C-c>', C 'ChangeInTag', 'Change between tag')
+  map('n', '<C-n>', C 'HiUnderCursor', 'Highlight word under cursor')
+  map('n', '<Esc>', C 'nohlsearch', 'Clear search highlights')
   map('n', '<Tab>', C 'bnext', 'Next buffer')
   map('n', '<S-Tab>', C 'bprevious', 'Previous buffer')
   map('in', '<C-Tab>', C 'InAndOut', 'Jump in and out')
-  map('in', '<C-s>', C 'silent update', 'Save buffer')
-  map('n', '<C-c>', C 'ChangeInTag', 'Change between tag')
-  map('n', '<Esc>', C 'nohlsearch', 'Clear search highlights')
-  map('t', '<Esc><Esc>', '<C-\\><C-n>', 'Exit terminal mode')
+  map('x', '<Tab>', '>gv', 'Indent selection')
+  map('x', '<S-Tab>', '<gv', 'Unindent selection')
 
   -- Bracketed: ==================================================================================
   map('n', ']f', C 'RelativeFileNext', 'Next file in directory')

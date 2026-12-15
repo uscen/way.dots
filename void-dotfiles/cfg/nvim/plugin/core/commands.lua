@@ -124,6 +124,11 @@ Config.later(function()
     vim.api.nvim_win_close(win, true)
   end)
 
+  -- Highlight word under cursor: ================================================================
+  Config.new_command('HiUnderCursor', function()
+    vim.cmd('normal! *N')
+  end)
+
   -- Change between tag: ========================================================================
   Config.new_command('ChangeInTag', function()
     vim.api.nvim_feedkeys(vim.api.nvim_replace_termcodes('cit', true, false, true), 'n', true)
