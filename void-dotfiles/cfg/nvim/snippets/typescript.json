@@ -307,7 +307,7 @@
   },
   "For-Of Loop": {
     "prefix": "forof",
-    "body": ["for (const ${1:iterator} of ${2:object}) {", "\t$0", "}"],
+    "body": ["for (const ${1:value} of ${2:iterator}) {", "\t$0", "}"],
     "description": "For-Of Loop"
   },
   "If Statement": {

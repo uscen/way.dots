@@ -184,9 +184,7 @@ Config.later(function()
   map('n', L 'oa', C 'Mason', 'Mason')
   map('n', L 'ox', C 'OpenUrl', 'Open url')
   map('n', L 'os', C 'Dashboard', 'Open Dashboard')
-  map('n', L 'ou', C 'PackUpdate', 'Update plugins')
-  map('n', L 'oc', C 'PackClean', 'Clean plugins')
-  map('n', L 'ol', C 'PackList', 'List plugins')
+  map('n', L 'ou', C 'packupdate', 'Update plugins')
 
   -- ============================================================================== #
   -- Noneleader:                                                                    #
