@@ -98,7 +98,7 @@ window.leaving #window-box {
   border-radius: 2px;
   font-weight: 900;
   padding: 10px 30px;
-  min-width: 80px;
+  min-width: 50px;
 }
 #date-label {
   font-size: 0;
