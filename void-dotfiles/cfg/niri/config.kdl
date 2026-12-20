@@ -249,7 +249,7 @@ layout {
 
     // Ring: =====================================================================================
     focus-ring {
-        off
+        on
         width 1
         active-color "#233935"
         inactive-color "#1D3334"
@@ -484,14 +484,6 @@ gestures {
 window-rule  {
     match is-urgent=true
     open-focused true
-}
-
-// Floating: ====================================================================================
-window-rule {
-  match is-floating=true
-  border {
-    on
-  }
 }
 
 // Special: ======================================================================================
