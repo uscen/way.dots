@@ -231,22 +231,6 @@ layout {
         bottom 0
     }
 
-   // Tabs: ======================================================================================
-    tab-indicator {
-        off
-        gap 0
-        hide-when-single-tab
-        place-within-column
-        width 10
-        length total-proportion=1.0
-        position "top"
-        gaps-between-tabs 0
-        corner-radius 0
-        active-color "#233935"
-        inactive-color "#172526"
-        urgent-color "#9b0000"
-    }
-
     // Ring: =====================================================================================
     focus-ring {
         on
@@ -279,6 +263,22 @@ layout {
     insert-hint {
         off
         color "#131F2090"
+    }
+
+   // Tabs: ======================================================================================
+    tab-indicator {
+        off
+        gap 0
+        hide-when-single-tab
+        place-within-column
+        width 10
+        length total-proportion=1.0
+        position "top"
+        gaps-between-tabs 0
+        corner-radius 0
+        active-color "#233935"
+        inactive-color "#172526"
+        urgent-color "#9b0000"
     }
 
     // Width: ====================================================================================
