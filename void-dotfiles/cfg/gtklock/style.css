@@ -74,7 +74,7 @@ window.leaving #window-box {
 /* ============================================================================= */
 #input-field {
   background-color: alpha(@base, 0.6);
-  min-width: 550px;
+  min-width: 620px;
   padding: 15px;
   caret-color: @green;
   color: @green;
@@ -103,12 +103,12 @@ window.leaving #window-box {
 #date-label {
   font-size: 0;
 }
+#error-label {
+  font-size: 0;
+}
 #input-label {
   font-size: 0;
 }
 #user-name {
   font-size: 16pt;
-}
-#error-label {
-  color: @red;
 }
