@@ -43,11 +43,11 @@ window#waybar.border-bottom {
 /* idle:                                                                         */
 /* ============================================================================= */
 #idle_inhibitor.activated {
-  color: @green;
+  color: @bright;
   opacity: 1;
 }
 #idle_inhibitor.deactivated {
-  color: @bright;
+  color: @green;
   opacity: 0.4;
 }
 
