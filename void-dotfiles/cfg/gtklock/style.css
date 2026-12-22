@@ -78,6 +78,7 @@ window.leaving #window-box {
   color: @green;
   border: 1px solid @base;
   border-radius: 2px;
+  margin: 5px;
 }
 
 /* ============================================================================= */
@@ -90,7 +91,8 @@ window.leaving #window-box {
   margin-bottom: 20px;
 }
 #unlock-button {
-  color: @blue;
+  background-color: alpha(@base, 0.6);
+  color: @green;
   border: 1px solid @base;
   border-radius: 2px;
   font-weight: 900;
