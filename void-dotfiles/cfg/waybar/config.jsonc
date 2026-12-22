@@ -134,8 +134,8 @@
       "format": " ",
       "signal": 8,
       "timeout": 240,
-      "start-activated": true,
       "wait-for-activity": true,
+      "start-activated": false,
       "tooltip": "{status} {timeleft}/{timeout}",
     },
 
