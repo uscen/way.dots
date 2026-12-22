@@ -17,7 +17,7 @@ find_walldir() {
     echo ""
 }
 WALLDIR="${FUZZ_WALL_DIR:-$(find_walldir)}"
-CACHEDIR="${XDG_CACHE_HOME:-$HOME/.cache}/fuzzel/thumbs"
+CACHEDIR="${XDG_CACHE_HOME:-$HOME/.cache}/thumbs"
 THUMB_SIZE="${FUZZ_WALL_THUMB_SIZE:-128}"
 
 # Detect wallpaper setter: =======================================================================
