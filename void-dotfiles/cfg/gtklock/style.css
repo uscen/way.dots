@@ -26,9 +26,7 @@ window {
   background-repeat: no-repeat;
   background-position: center;
 }
-
 window #window-box {
-  padding: 458px 50px;
   background-image: linear-gradient(rgba(23, 37, 38, 0.01));
 }
 
@@ -64,7 +62,7 @@ window.leaving #window-box {
 #clock-label {
   color: @green;
   font-weight: 900;
-  font-size: 100px;
+  font-size: 80px;
   padding: 10px 30px;
   border-radius: 2px;
 }
@@ -74,7 +72,7 @@ window.leaving #window-box {
 /* ============================================================================= */
 #input-field {
   background-color: alpha(@base, 0.6);
-  min-width: 620px;
+  min-width: 450px;
   padding: 15px;
   caret-color: @green;
   color: @green;
@@ -92,9 +90,8 @@ window.leaving #window-box {
   margin-bottom: 20px;
 }
 #unlock-button {
-  background-color: alpha(@base, 0.6);
-  border: 1px solid @base;
   color: @blue;
+  border: 1px solid @base;
   border-radius: 2px;
   font-weight: 900;
   padding: 10px 30px;
