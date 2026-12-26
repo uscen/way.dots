@@ -74,8 +74,9 @@ git:
     order: topo-order
     showGraph: when-maximised
     showWholeGraph: false
-  allBranchesLogCmds:
-    - "git log --graph --all --color=always --abbrev-commit --decorate --date=relative --pretty=medium"
+  allBranchesLogs:
+    - customLogCommand: "git log --graph --all --color=always --abbrev-commit --decorate --date=relative --pretty=medium"
+    - {}
   diffRenderers:
     - colorArg: always
       # useConfig: false
@@ -84,7 +85,9 @@ git:
     - WIP
   autoFetch: true
   autoRefresh: true
-  branchLogCmd: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --"
+  branchLogs:
+    - customLogCommand: "git log --graph --color=always --abbrev-commit --decorate --date=relative --pretty=medium {{branchName}} --"
+    - {}
   overrideGpg: false
   disableForcePushing: false
 
@@ -93,25 +96,20 @@ git:
 # =============================================================================== #
 keybinding:
   universal:
-    quit: q
-    quit-alt1: <c-c>
+    quit: [q, <c-c>]
     return: <esc>
     quitWithoutChangingDirectory: Q
     togglePanel: <tab>
-    prevItem: <up>
-    nextItem: <down>
-    prevItem-alt: k
-    nextItem-alt: j
+    prevItem: [<up>, k]
+    nextItem: [<down>, j]
     prevPage: ","
     nextPage: .
     scrollLeft: H
     scrollRight: L
-    gotoTop: <disabled>
-    gotoBottom: ">"
-    prevBlock: <left>
-    nextBlock: <right>
-    prevBlock-alt: h
-    nextBlock-alt: l
+    gotoTop: <home>
+    gotoBottom: [">", <end>]
+    prevBlock: [<left>, h, <backtab>]
+    nextBlock: [<right>, l, <tab>]
     jumpToBlock:
       - "1"
       - "2"
@@ -130,10 +128,8 @@ keybinding:
     new: "n"
     edit: e
     openFile: o
-    scrollUpMain: <up>
-    scrollDownMain: <down>
-    scrollUpMain-alt1: K
-    scrollDownMain-alt1: J
+    scrollUpMain: [<up>, K, <ctrl+u>]
+    scrollDownMain: [<down>, J, <ctrl+d>]
     executeShellCommand: ":"
     createRebaseOptionsMenu: m
     pushFiles: P
@@ -147,8 +143,7 @@ keybinding:
     undo: z
     redo: <c-z>
     filteringMenu: <c-s>
-    diffingMenu: W
-    diffingMenu-alt: <c-e>
+    diffingMenu: [W, <c-e>]
     copyToClipboard: <c-o>
     openDiffTool: <c-t>
     submitEditorText: <enter>
