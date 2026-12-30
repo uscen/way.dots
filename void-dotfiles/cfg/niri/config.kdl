@@ -43,7 +43,6 @@ switch-events {
 
 // Debug: ========================================================================================
 debug {
-    keep-max-bpc-unchanged
     wait-for-frame-completion-before-queueing
     honor-xdg-activation-with-invalid-serial
 }
@@ -302,6 +301,7 @@ layout {
 
     // Others: ===================================================================================
     center-focused-column "never"
+    fullscreen-backdrop-color "transparent"
     background-color "transparent"
     default-column-display "normal"
 }
@@ -311,7 +311,7 @@ layout {
 // ============================================================================== #
 animations {
     // All: ======================================================================================
-    slowdown 1.5
+    slowdown 0.8
 
     // Windows: ==================================================================================
     window-open {
