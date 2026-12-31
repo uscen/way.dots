@@ -4,6 +4,10 @@
       "rev": "d016443b1275c990cb7b278777e1129ee403191f",
       "src": "https://github.com/stevearc/conform.nvim"
     },
+    "korean-temple.nvim": {
+      "rev": "af189a608a37979ac0d4945cc9ccb3cc17abe340",
+      "src": "https://github.com/kyh0703/korean-temple.nvim"
+    },
     "mini.nvim": {
       "rev": "017e1379c5a2670f4556de5354c2b8598976cb5e",
       "src": "https://github.com/nvim-mini/mini.nvim"
