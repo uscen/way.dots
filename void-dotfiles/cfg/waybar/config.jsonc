@@ -314,24 +314,24 @@
     "name": "border-left",
     "layer": "top",
     "position": "left",
-    "width": 2,
+    "width": 1,
   },
   {
     "name": "border-right",
     "layer": "top",
     "position": "right",
-    "width": 2,
+    "width": 1,
   },
   {
     "name": "border-top",
     "layer": "top",
     "position": "top",
-    "height": 2,
+    "height": 1,
   },
   {
     "name": "border-bottom",
     "layer": "top",
     "position": "bottom",
-    "height": 2,
+    "height": 1,
   },
 ]
