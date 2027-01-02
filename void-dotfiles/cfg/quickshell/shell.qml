@@ -1,5 +1,5 @@
 // ============================================================================== #
-// Quickshell:                                                                    #
+// Modules:                                                                       #
 // ============================================================================== #
 import Quickshell
 import Quickshell.Wayland
@@ -13,7 +13,6 @@ import Quickshell.Services.SystemTray
 
 ShellRoot {
     id: root
-
     // ============================================================================== #
     // Colors:                                                                        #
     // ============================================================================== #
@@ -52,8 +51,8 @@ ShellRoot {
     // ============================================================================== #
     property list<string> blueCmd: ["foot", "--app-id='bluetui'", "bluetui"]
     property list<string> wifiCmd: ["foot", "--app-id='impala'", "impala"]
+    property list<string> launchCmd: ["fuzzel", "--prompt=Apps Menu: "]
     property list<string> volumeCmd: ["pavucontrol"]
-    property list<string> launcherCmd: ["fuzzel"]
 
     // ============================================================================== #
     // Laptop:                                                                        #
@@ -76,7 +75,12 @@ ShellRoot {
         model: ["top", "bottom", "right"]
         PanelWindow {
             required property string modelData
-            anchors { top: modelData !== "bottom"; bottom: modelData !== "top"; left: modelData !== "right"; right: true }
+            anchors {
+                top: modelData !== "bottom"
+                bottom: modelData !== "top"
+                left: modelData !== "right"
+                right: true
+            }
             implicitWidth: 4
             implicitHeight: 4
             color: colorBg
@@ -110,7 +114,7 @@ ShellRoot {
             }
             MouseArea {
                 anchors.fill: parent
-                onClicked: Quickshell.execDetached(launcherCmd)
+                onClicked: Quickshell.execDetached(launchCmd)
             }
         }
 
@@ -118,7 +122,7 @@ ShellRoot {
         // idle:                                                                          #
         // ============================================================================== #
         Text {
-            id: sysTray
+            id: idle
             text: icons[6]
             anchors.horizontalCenter: parent.horizontalCenter
             anchors.top: parent.top
@@ -142,9 +146,13 @@ ShellRoot {
             running: true
             command: ["niri", "msg", "--json", "event-stream"]
             stdout: SplitParser {
-                onRead: line => { if (line.includes("Workspace")) refresh.restart() }
+                onRead: line => {
+                    if (line.includes("Workspace"))
+                        refresh.restart();
+                }
             }
         }
+
         Process {
             id: getWorkspaces
             command: ["niri", "msg", "--json", "workspaces"]
@@ -152,6 +160,7 @@ ShellRoot {
                 onStreamFinished: workspaces.list = JSON.parse(text)
             }
         }
+
         Timer {
             id: refresh
             interval: 100
@@ -169,6 +178,7 @@ ShellRoot {
             border.width: 1
             border.color: color8
             color: color0
+
             Column {
                 padding: 5
                 spacing: 5
@@ -180,20 +190,18 @@ ShellRoot {
                     property var list: []
 
                     Text {
-                        property var ws: workspaces.list.find(w =>
-                            w.idx === index + 1 && w.output === bar.screen.name)
+                        property var ws: workspaces.list.find(w => w.idx === index + 1 && w.output === bar.screen.name)
 
                         anchors.horizontalCenter: parent.horizontalCenter
                         text: icons[index]
-                        color: ws && ws.is_active ? color4 : color10
+                        color: ws && ws.is_active ? color2 : color10
                         font {
                             family: fontFamily
                             pixelSize: fontSize
                         }
                         MouseArea {
                             anchors.fill: parent
-                            onClicked: Quickshell.execDetached(
-                                ["niri", "msg", "action", "focus-workspace", `${index + 1}`])
+                            onClicked: Quickshell.execDetached(["niri", "msg", "action", "focus-workspace", `${index + 1}`])
                         }
                     }
                 }
@@ -234,7 +242,7 @@ ShellRoot {
                         id: battery
                         text: laptop ? (checkBattery.stdout.text.trim() <= 30 ? icons[7] : icons[8]) : icons[8]
                         anchors.horizontalCenter: parent.horizontalCenter
-                        color: laptop ? (checkBattery.stdout.text.trim() <= 30 ? color1 : color10) : color10
+                        color: laptop ? (checkBattery.stdout.text.trim() <= 30 ? color1 : color2) : color2
                         font {
                             family: fontFamily
                             pixelSize: fontSize
@@ -268,7 +276,7 @@ ShellRoot {
                         id: wifi
                         text: checkWifi.stdout.text.trim() === "up" ? icons[10] : icons[9]
                         anchors.horizontalCenter: parent.horizontalCenter
-                        color: color10
+                        color: color2
                         font {
                             family: fontFamily
                             pixelSize: fontSize
@@ -300,7 +308,8 @@ ShellRoot {
 
                     HoverHandler {
                         id: brightnessHoverHandler
-                        onHoveredChanged: if (hovered) checkBrightness.running = true
+                        onHoveredChanged: if (hovered)
+                            checkBrightness.running = true
                     }
 
                     Slider {
@@ -323,7 +332,7 @@ ShellRoot {
                                 width: parent.width
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 anchors.bottom: parent.bottom
-                                color: color10
+                                color: color2
                                 radius: 2
                             }
                         }
@@ -349,7 +358,7 @@ ShellRoot {
                         id: brightness
                         text: icons[11]
                         anchors.horizontalCenter: parent.horizontalCenter
-                        color: color10
+                        color: color2
                         font {
                             family: fontFamily
                             pixelSize: fontSize
@@ -357,9 +366,9 @@ ShellRoot {
                         MouseArea {
                             anchors.fill: parent
                             onWheel: wheel => {
-                                const step = wheel.angleDelta.y > 0 ? 0.05 : -0.05
-                                brightnessSlider.value = Math.max(0.01, Math.min(1, brightnessSlider.value + step))
-                                Quickshell.execDetached(["brightnessctl", "set", Math.round(brightnessSlider.value * 100) + "%"])
+                                const step = wheel.angleDelta.y > 0 ? 0.05 : -0.05;
+                                brightnessSlider.value = Math.max(0.01, Math.min(1, brightnessSlider.value + step));
+                                Quickshell.execDetached(["brightnessctl", "set", Math.round(brightnessSlider.value * 100) + "%"]);
                             }
                         }
                     }
@@ -396,7 +405,7 @@ ShellRoot {
                                 width: parent.width
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 anchors.bottom: parent.bottom
-                                color: color10
+                                color: color2
                                 radius: 2
                             }
                         }
@@ -412,14 +421,17 @@ ShellRoot {
                     Text {
                         id: volume
                         text: {
-                              const sink = Pipewire.defaultAudioSink;
-                              if (!sink || !sink.audio || sink.audio.muted || sink.audio.volume <= 0) return icons[12];
-                              if (sink.audio.volume < 0.33) return icons[13];
-                              if (sink.audio.volume < 0.66) return icons[14];
-                              return icons[15];
+                            const sink = Pipewire.defaultAudioSink;
+                            if (!sink || !sink.audio || sink.audio.muted || sink.audio.volume <= 0)
+                                return icons[12];
+                            if (sink.audio.volume < 0.33)
+                                return icons[13];
+                            if (sink.audio.volume < 0.66)
+                                return icons[14];
+                            return icons[15];
                         }
                         anchors.horizontalCenter: parent.horizontalCenter
-                        color: color10
+                        color: color2
                         font {
                             family: fontFamily
                             pixelSize: fontSize
@@ -427,11 +439,12 @@ ShellRoot {
                         MouseArea {
                             anchors.fill: parent
                             onClicked: Quickshell.execDetached(volumeCmd)
-                            onWheel: (wheel) => {
-                              const sink = Pipewire.defaultAudioSink;
-                              if (!sink || !sink.audio) return;
-                              const delta = wheel.angleDelta.y > 0 ? 0.05 : -0.05;
-                              sink.audio.volume = Math.max(0, Math.min(1, sink.audio.volume + delta));
+                            onWheel: wheel => {
+                                const sink = Pipewire.defaultAudioSink;
+                                if (!sink || !sink.audio)
+                                    return;
+                                const delta = wheel.angleDelta.y > 0 ? 0.05 : -0.05;
+                                sink.audio.volume = Math.max(0, Math.min(1, sink.audio.volume + delta));
                             }
                         }
                     }
@@ -514,7 +527,11 @@ ShellRoot {
             padding: 5
             spacing: 5
             width: parent.width
-            anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 5 }
+            anchors {
+                horizontalCenter: parent.horizontalCenter
+                bottom: parent.bottom
+                bottomMargin: 5
+            }
             property bool expanded: false
 
             PopupWindow {
@@ -523,8 +540,11 @@ ShellRoot {
                 property var sub: null
 
                 function open(item, menu) {
-                    visible = false; sub = null; handle = menu
-                    anchor.item = item; visible = true
+                    visible = false;
+                    sub = null;
+                    handle = menu;
+                    anchor.item = item;
+                    visible = true;
                 }
 
                 anchor.edges: Edges.Right
@@ -537,19 +557,32 @@ ShellRoot {
                 implicitHeight: list.implicitHeight + 10
                 color: color0
 
-                QsMenuOpener { id: main; menu: trayMenu.handle }
-                QsMenuOpener { id: child; menu: trayMenu.sub }
+                QsMenuOpener {
+                    id: main
+                    menu: trayMenu.handle
+                }
+                QsMenuOpener {
+                    id: child
+                    menu: trayMenu.sub
+                }
 
                 Column {
                     id: list
                     padding: 4
                     spacing: 2
-                    x: 5; y: 5; width: parent.width - 10
+                    x: 5
+                    y: 5
+                    width: parent.width - 10
 
                     Text {
                         visible: trayMenu.sub !== null
-                        text: "‹ Back"; color: color2; padding: 8
-                        MouseArea { anchors.fill: parent; onClicked: trayMenu.sub = null }
+                        text: "‹ Back"
+                        color: color2
+                        padding: 8
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: trayMenu.sub = null
+                        }
                     }
 
                     Repeater {
@@ -563,10 +596,16 @@ ShellRoot {
                             Text {
                                 id: label
                                 visible: !modelData.isSeparator
-                                width: parent.width; padding: 4; elide: Text.ElideRight
+                                width: parent.width
+                                padding: 4
+                                elide: Text.ElideRight
                                 color: modelData.enabled ? color7 : color8
                                 text: (modelData.checkState === Qt.Checked ? "✓ " : "") + modelData.text + (modelData.hasChildren ? " ›" : "")
-                                font { family: fontFamily; pixelSize: fontSize; bold: true }
+                                font {
+                                    family: fontFamily
+                                    pixelSize: fontSize
+                                    bold: true
+                                }
                             }
                             MouseArea {
                                 id: area
@@ -574,8 +613,12 @@ ShellRoot {
                                 hoverEnabled: true
                                 enabled: modelData.enabled && !modelData.isSeparator
                                 onClicked: {
-                                    if (modelData.hasChildren) trayMenu.sub = modelData;
-                                    else { modelData.triggered(); trayMenu.visible = false; }
+                                    if (modelData.hasChildren)
+                                        trayMenu.sub = modelData;
+                                    else {
+                                        modelData.triggered();
+                                        trayMenu.visible = false;
+                                    }
                                 }
                             }
                         }
@@ -595,8 +638,10 @@ ShellRoot {
                         anchors.fill: parent
                         acceptedButtons: Qt.LeftButton | Qt.RightButton
                         onClicked: e => {
-                            if (e.button === Qt.LeftButton && !modelData.onlyMenu) modelData.activate();
-                            else if (modelData.hasMenu) trayMenu.open(parent, modelData.menu);
+                            if (e.button === Qt.LeftButton && !modelData.onlyMenu)
+                                modelData.activate();
+                            else if (modelData.hasMenu)
+                                trayMenu.open(parent, modelData.menu);
                         }
                     }
                 }
@@ -606,7 +651,10 @@ ShellRoot {
                 text: icons[6]
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: color2
-                font { family: fontFamily; pixelSize: fontSize }
+                font {
+                    family: fontFamily
+                    pixelSize: fontSize
+                }
                 MouseArea {
                     anchors.fill: parent
                     onClicked: {
