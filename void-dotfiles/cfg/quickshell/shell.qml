@@ -52,14 +52,8 @@ ShellRoot {
     // ============================================================================== #
     property list<string> blueCmd: ["foot", "--app-id='bluetui'", "bluetui"]
     property list<string> wifiCmd: ["foot", "--app-id='impala'", "impala"]
-    property list<string> logoutCmd: ["niri", "msg", "action", "quit"]
-    property list<string> poweroffCmd: ["doas", "poweroff"]
-    property list<string> rebootCmd: ["doas", "reboot"]
-    property list<string> suspendCmd: ["doas", "zzz"]
-    property list<string> lockscreenCmd: ["gtklock"]
     property list<string> volumeCmd: ["pavucontrol"]
     property list<string> launcherCmd: ["fuzzel"]
-    property list<string> installCmd: ["foot", "-EH", "calamares"]
 
     // ============================================================================== #
     // Laptop:                                                                        #
@@ -521,7 +515,7 @@ ShellRoot {
             spacing: 5
             width: parent.width
             anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: 5 }
-            HoverHandler { id: trayHover }
+            property bool expanded: false
 
             PopupWindow {
                 id: trayMenu
@@ -593,7 +587,7 @@ ShellRoot {
                 model: SystemTray.items
                 IconImage {
                     required property SystemTrayItem modelData
-                    visible: trayHover.hovered || trayMenu.visible
+                    visible: systray.expanded
                     anchors.horizontalCenter: parent.horizontalCenter
                     source: modelData.icon
                     implicitSize: fontSize
@@ -613,6 +607,13 @@ ShellRoot {
                 anchors.horizontalCenter: parent.horizontalCenter
                 color: color2
                 font { family: fontFamily; pixelSize: fontSize }
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: {
+                        systray.expanded = !systray.expanded;
+                        trayMenu.visible = false;
+                    }
+                }
             }
         }
 
@@ -848,94 +849,6 @@ ShellRoot {
                     }
                     color: model.today ? color1 : (model.month === grid.month ? colorFg : color8)
                     required property var model
-                }
-            }
-        }
-
-        // ============================================================================== #
-        // Popup:                                                                         #
-        // ============================================================================== #
-        PopupWindow {
-            id: popupWindow
-            anchor.window: bar
-            anchor.rect.x: screen.width / 2 - (width / 2)
-            anchor.rect.y: screen.height / 2 - (height / 2)
-            implicitWidth: 480
-            implicitHeight: 120
-            visible: false
-            color: colorBg
-
-            Text {
-                id: popupWindowText
-                anchors.top: parent.top
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.topMargin: 25
-                color: colorFg
-                font {
-                    family: fontFamily
-                    pixelSize: fontSize
-                }
-                text: "Install now or explore the live-session?"
-            }
-
-            Rectangle {
-                anchors.bottom: parent.bottom
-                anchors.left: parent.left
-                anchors.bottomMargin: 15
-                anchors.leftMargin: 35
-                border.width: 1
-                border.color: color8
-                width: 190
-                height: 35
-                radius: 2
-                color: color0
-
-                Text {
-                    id: popupWindowCancel
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    color: colorFg
-                    font {
-                        family: fontFamily
-                        pixelSize: fontSize
-                    }
-                    text: "LIVE"
-                }
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: popupWindow.visible = false
-                }
-            }
-
-            Rectangle {
-                anchors.bottom: parent.bottom
-                anchors.right: parent.right
-                anchors.bottomMargin: 15
-                anchors.rightMargin: 35
-                border.width: 1
-                border.color: color8
-                width: 190
-                height: 35
-                radius: 2
-                color: color0
-
-                Text {
-                    id: popupWindowConfirm
-                    anchors.verticalCenter: parent.verticalCenter
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    color: colorFg
-                    font {
-                        family: fontFamily
-                        pixelSize: fontSize
-                    }
-                    text: "INSTALL"
-                }
-                MouseArea {
-                    anchors.fill: parent
-                    onClicked: {
-                        popupWindow.visible = false;
-                        Quickshell.execDetached(installCmd);
-                    }
                 }
             }
         }
