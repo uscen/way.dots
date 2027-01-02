@@ -2,14 +2,14 @@
 // Modules:                                                                       #
 // ============================================================================== #
 import Quickshell
-import Quickshell.Wayland
 import Quickshell.Io
+import Quickshell.Wayland
+import Quickshell.Widgets
 import Quickshell.Services.Pipewire
+import Quickshell.Services.SystemTray
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
-import Quickshell.Widgets
-import Quickshell.Services.SystemTray
 
 ShellRoot {
     id: root
